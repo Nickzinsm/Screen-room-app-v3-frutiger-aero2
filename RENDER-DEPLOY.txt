@@ -1,0 +1,23 @@
+SCREEN ROOM 3.0 — CORREÇÃO PARA RENDER
+
+Este ZIP está organizado com package.json, Dockerfile, server.js e public/ diretamente na raiz.
+
+No Render, configure o serviço assim:
+- Runtime: Docker (se usar o Dockerfile incluído)
+- Root Directory: deixe vazio
+- Dockerfile Path: ./Dockerfile
+- Health Check Path: /health
+
+OU, se preferir Node em vez de Docker:
+- Runtime: Node
+- Root Directory: deixe vazio
+- Build Command: npm install
+- Start Command: npm start
+
+Não configure Root Directory como "screen-room-app" para este ZIP corrigido: os arquivos já estão na raiz do pacote.
+
+Após o deploy, teste:
+1. https://SEU-SERVICO.onrender.com/health  -> deve retornar JSON com ok: true
+2. https://SEU-SERVICO.onrender.com/       -> deve abrir a interface Screen Room
+
+Se continuar aparecendo Cannot GET /, confirme se o Render fez deploy do commit que contém estes arquivos e se não está apontando para outro serviço/branch.
